@@ -8,17 +8,18 @@ import { ObjectLike, objectStore } from '../store/ObjectStore';
 import { CdpConverter } from '../types';
 import { isObject, randomNumId } from '../utils';
 
-const toCDPConsoleType = (type: ConsoleType): CDPConsoleType => {
+export const toCDPConsoleType = (type: ConsoleType): CDPConsoleType => {
   if (type === 'warn') return 'warning';
+  if (type === 'group') return 'startGroup';
+  if (type === 'groupCollapsed') return 'startGroupCollapsed';
+  if (type === 'groupEnd') return 'endGroup';
   if (
     type === 'countReset' ||
     type === 'time' ||
     type === 'timeLog' ||
-    type === 'timeStamp' ||
-    type === 'group' ||
-    type === 'groupCollapsed' ||
-    type === 'groupEnd'
+    type === 'timeStamp'
   ) {
+    // These methods have no Runtime.consoleAPICalled type in CDP.
     throw new Error(`console.${type} is not supported yet`);
   }
   return type;
